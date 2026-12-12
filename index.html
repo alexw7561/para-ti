@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un mundo para dos ♡</title>
+
+<!-- ✏️ Para personalizar: edita el bloque CONFIG de aquí abajo -->
+<script>
+/* =========================================================
+   ✏️  AQUÍ EDITAS TODO. No necesitas tocar nada más.
+   Cuida las comillas y las comas: si falta una, la página se rompe.
+   ========================================================= */
+const CONFIG = {
+  // 1. Acceso
+  password: "080524",
+  hint: "Fecha donde empezó todo",
+
+  // 2. Desde cuándo son novios: "AAAA-MM-DDTHH:MM:SS"
+  since: "2024-05-08T00:00:00",
+
+  // 3. Textos
+  welcomeTitle: "Hola, mi niña de ojitos bonitos.",
+  welcomeText: "Hoy no tienes que organizar nada. Solo elige conmigo nuestra próxima aventura.",
+  letter: "Yivis, mi persona favorita:\n\nGracias por hacer especiales hasta los días más normales. Quiero seguir coleccionando momentos contigo.\n\nCon cariño, siempre. ♡",
+  finalTitle: "Te amo en todos los idiomas. ♡",
+  finalSub: "Y en todos los que todavía nos faltan por aprender.",
+
+  // Nuestra historia: se muestra en este orden
+  story: [
+    { date: "8 de mayo de 2024", title: "El día que nos hicimos novios",
+      text: "Lo recuerdo muy bien: estábamos en la sala comiendo frijol mientras veíamos Avengers: Infinity War." },
+    { date: "Enero de 2025", title: "Conocer a mis suegros",
+      text: "Estábamos en vacaciones y hacía tiempo que no nos veíamos. Hablé con tu hermano para llegar de sorpresa a verte y presentarme con tus papás. Cuando me viste, empezaste a llorar de la emoción." },
+    { date: "22 de enero de 2025", title: "El primer cumpleaños que te celebré",
+      text: "Estaba muy nervioso porque nunca había hecho algo así. Invité a tus amigos, te compré tu pastel y decoré la sala con ayuda de mi mamá. Y cuando le diste la mordida al pastel, te empujé la cabeza y te llené la cara de pastel." },
+    { date: "18 de septiembre", title: "Nuestro primer viaje",
+      text: "Fuimos a Campeche porque tenía que ver con urgencia lo de mi credencial, y al terminar nos fuimos a la plaza a comer hamburguesas." }
+  ],
+  storyEnd: "Todos los días son especiales cuando estamos juntos.",
+
+  // Razones: agrega o quita las que quieras
+  reasons: [
+    "Cuando estás triste, buscas consuelo en mí.",
+    "Tienes una risa muy contagiosa.",
+    "Lo hermosa que eres.",
+    "Cuando no quieres hacer algo, pones la excusa más boba y logras salirte con la tuya.",
+    "Cuando quieres algo, hablas y te portas de una manera muy tierna.",
+    "Me pegas de broma.",
+    "Me celas.",
+    "No te importa lo monetario.",
+    "Te gusta dormir igual que a mí.",
+    "Te encantan los animales, sobre todo los perros.",
+    "Cuando duermes me abrazas y no me quieres soltar.",
+    "Me demuestras tu cariño.",
+    "No hay nadie en este planeta que se te compare.",
+    "Lo única que eres.",
+    "Cuando te molestas, arrugas la nariz."
+  ],
+
+  // 4. Ruleta: "Categoría": ["opción", "opción"]
+  categories: {
+    "Comida": ["Ir por un helado", "Cena especial", "Desayunar juntos", "Probar un lugar nuevo", "Preparar postre"],
+    "Romántico": ["Picnic al atardecer", "Ver las estrellas", "Intercambiar cartas", "Paseo de la mano", "Ver el atardecer"],
+    "Aventura": ["Explorar un lugar nuevo", "Tomar fotos", "Pequeña excursión", "Visitar un sitio sorpresa"],
+    "En casa": ["Noche de películas", "Cocinar juntos", "Juegos de mesa", "Videojuegos", "Spa casero"]
+  }
+};
+
+// 5. Corazón final: ["Idioma", "Frase"]
+const LOVE = [
+  ["Español", "Te amo"],
+  ["Inglés", "I love you"],
+  ["Francés", "Je t’aime"],
+  ["Italiano", "Ti amo"],
+  ["Portugués", "Eu te amo"],
+  ["Alemán", "Ich liebe dich"],
+  ["Neerlandés", "Ik hou van jou"],
+  ["Afrikáans", "Ek is lief vir jou"],
+  ["Sueco", "Jag älskar dig"],
+  ["Noruego", "Jeg elsker deg"],
+  ["Danés", "Jeg elsker dig"],
+  ["Islandés", "Ég elska þig"],
+  ["Feroés", "Eg elski teg"],
+  ["Frisón", "Ik hâld fan dy"],
+  ["Luxemburgués", "Ech hunn dech gär"],
+  ["Alemán suizo", "Ich liebi di"],
+  ["Bajo alemán", "Ik heff di leev"],
+  ["Yidis", "איך האָב דיך ליב"],
+  ["Catalán", "T’estimo"],
+  ["Gallego", "Quérote"],
+  ["Asturiano", "Quiérote"],
+  ["Euskera", "Maite zaitut"],
+  ["Occitano", "T’aimi"],
+  ["Corso", "Ti tengu caru"],
+  ["Siciliano", "T’amu"],
+  ["Napolitano", "Te voglio bene"],
+  ["Véneto", "Te vojo ben"],
+  ["Friulano", "Ti vuei ben"],
+  ["Rumano", "Te iubesc"],
+  ["Latín", "Amo te"],
+  ["Esperanto", "Mi amas vin"],
+  ["Ido", "Me amoras tu"],
+  ["Irlandés", "Tá grá agam duit"],
+  ["Gaélico escocés", "Tha gaol agam ort"],
+  ["Galés", "Rwy’n dy garu di"],
+  ["Bretón", "Da garout a ran"],
+  ["Córnico", "My a’th kar"],
+  ["Manés", "Ta graih aym ort"],
+  ["Polaco", "Kocham cię"],
+  ["Checo", "Miluji tě"],
+  ["Eslovaco", "Ľúbim ťa"],
+  ["Esloveno", "Ljubim te"],
+  ["Croata", "Volim te"],
+  ["Serbio", "Волим те"],
+  ["Macedonio", "Те сакам"],
+  ["Búlgaro", "Обичам те"],
+  ["Ruso", "Я тебя люблю"],
+  ["Ucraniano", "Я тебе кохаю"],
+  ["Bielorruso", "Я цябе кахаю"],
+  ["Lituano", "Aš tave myliu"],
+  ["Letón", "Es tevi mīlu"],
+  ["Estonio", "Ma armastan sind"],
+  ["Finés", "Rakastan sinua"],
+  ["Húngaro", "Szeretlek"],
+  ["Albanés", "Të dua"],
+  ["Griego", "Σ’ αγαπώ"],
+  ["Maltés", "Inħobbok"],
+  ["Turco", "Seni seviyorum"],
+  ["Azerí", "Mən səni sevirəm"],
+  ["Kazajo", "Мен сені сүйемін"],
+  ["Kirguís", "Мен сени сүйөм"],
+  ["Uzbeko", "Men seni sevaman"],
+  ["Turcomano", "Men seni söýýärin"],
+  ["Tártaro", "Мин сине яратам"],
+  ["Uigur", "مەن سېنى سۆيىمەن"],
+  ["Mongol", "Би чамд хайртай"],
+  ["Armenio", "Ես քեզ սիրում եմ"],
+  ["Georgiano", "მე შენ მიყვარხარ"],
+  ["Hebreo", "אני אוהב אותך"],
+  ["Árabe", "أحبك"],
+  ["Persa", "دوستت دارم"],
+  ["Kurdo", "Ez ji te hez dikim"],
+  ["Pastún", "زه تا سره مینه لرم"],
+  ["Urdu", "مجھے تم سے محبت ہے"],
+  ["Hindi", "मैं तुमसे प्यार करता हूँ"],
+  ["Bengalí", "আমি তোমাকে ভালোবাসি"],
+  ["Panyabí", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],
+  ["Guyaratí", "હું તને પ્રેમ કરું છું"],
+  ["Maratí", "माझं तुझ्यावर प्रेम आहे"],
+  ["Nepalí", "म तिमीलाई माया गर्छु"],
+  ["Odia", "ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],
+  ["Asamés", "মই তোমাক ভাল পাওঁ"],
+  ["Tamil", "நான் உன்னை காதலிக்கிறேன்"],
+  ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"],
+  ["Canarés", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],
+  ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],
+  ["Cingalés", "මම ඔයාට ආදරෙයි"],
+  ["Chino mandarín", "我爱你"],
+  ["Cantonés", "我鍾意你"],
+  ["Japonés", "愛してる"],
+  ["Coreano", "사랑해"],
+  ["Vietnamita", "Anh yêu em"],
+  ["Tailandés", "ฉันรักคุณ"],
+  ["Lao", "ຂ້ອຍຮັກເຈົ້າ"],
+  ["Jemer", "ខ្ញុំស្រឡាញ់អ្នក"],
+  ["Birmano", "မင်းကိုချစ်တယ်"],
+  ["Indonesio", "Aku cinta kamu"],
+  ["Malayo", "Saya cintakan awak"],
+  ["Javanés", "Aku tresno karo kowe"],
+  ["Sondanés", "Abdi bogoh ka anjeun"],
+  ["Tagalo", "Mahal kita"],
+  ["Cebuano", "Gihigugma ko ikaw"],
+  ["Ilocano", "Ay-ayatenka"],
+  ["Hiligainón", "Palangga ta ka"],
+  ["Maorí", "Kei te aroha au ki a koe"],
+  ["Samoano", "Ou te alofa ia te oe"],
+  ["Tongano", "ʻOku ou ʻofa atu"],
+  ["Hawaiano", "Aloha wau iā ʻoe"],
+  ["Tahitiano", "Ua here vau ia oe"],
+  ["Fiyiano", "Au domoni iko"],
+  ["Suajili", "Nakupenda"],
+  ["Zulú", "Ngiyakuthanda"],
+  ["Xhosa", "Ndiyakuthanda"],
+  ["Shona", "Ndinokuda"],
+  ["Sesoto", "Ke a o rata"],
+  ["Setsuana", "Ke a go rata"],
+  ["Yoruba", "Mo nífẹ̀ẹ́ rẹ"],
+  ["Igbo", "A hụrụ m gị n’anya"],
+  ["Hausa", "Ina son ka"],
+  ["Amárico", "እወድሃለሁ"],
+  ["Somalí", "Waan ku jeclahay"],
+  ["Kinyarwanda", "Ndagukunda"],
+  ["Lingala", "Nalingi yo"],
+  ["Wólof", "Nob naa la"],
+  ["Malgache", "Tiako ianao"],
+  ["Criollo haitiano", "Mwen renmen ou"],
+  ["Papiamento", "Mi stima bo"],
+  ["Maya yucateco", "In yaakumech"],
+  ["Náhuatl", "Nimitztlazohtla"],
+  ["Quechua", "Kuyayki"],
+  ["Guaraní", "Rohayhu"],
+  ["Aimara", "Munsmawa"],
+  ["Navajo", "Ayóó ánííníshní"],
+  ["Groenlandés", "Asavakkit"]
+];
+</script>
+
+<!-- 🎨 Colores: cambia las variables de :root -->
+<style>
+:root{--bg:#fff7f5;--paper:#fffdfc;--pink:#e88ca5;--deep:#bd607d;--pale:#f9e4e9;--rose:#f3c8d2;--ink:#49343c;--muted:#947d84;--line:#f0dce1;--gold:#c99b70;--shadow:0 18px 55px #8b526018}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+.screen{display:none;min-height:100vh;padding:26px 18px 50px}
+.screen.active{display:block}
+.wrap{max-width:980px;margin:auto}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+.eyebrow{font:700 11px/1.5 system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--deep)}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02;font-weight:400;margin:12px 0 18px}
+h2{font-size:clamp(29px,4vw,42px);font-weight:400;margin:8px 0 12px}
+p{line-height:1.7;color:var(--muted);font-size:15px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow)}
+.btn{border:0;border-radius:999px;background:var(--deep);color:white;padding:13px 23px;font:700 13px system-ui;letter-spacing:.02em;box-shadow:0 9px 20px #bd607d35}
+.btn.secondary{background:var(--pale);color:var(--deep);box-shadow:none;border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--deep);box-shadow:none;border:1px solid var(--rose)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tiny{font:12px system-ui;color:var(--muted)}
+input,textarea,select{border:1px solid var(--line);border-radius:13px;background:#fffafa;padding:13px;color:var(--ink);width:100%;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+label{display:block;font:12px system-ui;color:var(--muted);margin:13px 0 7px}
+
+#lock{background:radial-gradient(circle at 20% 15%,#ffe7ed,transparent 30%),linear-gradient(145deg,#fff5f3,#fffaf8);position:relative;overflow:hidden}
+.lockbox{max-width:480px;width:100%;padding:clamp(28px,6vw,52px);border:1px solid #f0d9df;border-radius:30px;background:#ffffffd9;box-shadow:var(--shadow)}
+.lockheart{font-size:45px;color:var(--pink)}
+.lockbox h1{font-size:clamp(37px,6vw,55px)}
+.hint{margin:16px auto 0;max-width:280px;border:1px solid var(--line);border-radius:15px;background:#fff8fa;padding:12px}
+.hint summary{cursor:pointer;color:var(--deep);font:700 12px system-ui}
+.hint p{font-size:13px;margin-bottom:0}
+.error{color:#b94d68;min-height:22px;font:12px system-ui;margin-top:9px}
+
+.top{max-width:980px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:700 12px system-ui;letter-spacing:.14em;color:var(--deep)}
+.step{font:11px system-ui;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:99px;background:#fff}
+
+.hero{min-height:75vh;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 38%,#ffe7ed 0 12%,transparent 42%)}
+.hero-inner{max-width:720px}
+.hero-heart{font-size:70px;color:var(--pink);animation:pulse 2.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}
+}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{border:1px solid var(--line);background:#fff8fa;border-radius:15px;padding:14px;text-align:left;color:var(--ink)}
+.cat.active{background:var(--pale);border-color:var(--pink)}
+.cat b{display:block;font-size:15px}
+.cat small{font:11px system-ui;color:var(--muted)}
+.wheelarea{display:grid;place-items:center}
+.wheelbox{width:min(100%,360px);position:relative;aspect-ratio:1}
+.pointer{position:absolute;top:-5px;left:50%;transform:translateX(-50%);z-index:2;border-left:14px solid transparent;border-right:14px solid transparent;border-top:27px solid var(--deep)}
+canvas{width:100%;height:100%;filter:drop-shadow(0 10px 15px #8b526022)}
+.result{min-height:48px;color:var(--deep);font-size:19px;margin:12px;text-align:center}
+
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formgrid .wide{grid-column:1/-1}
+.success{border:1px solid #f0d6de;background:#fff5f7;padding:20px;border-radius:18px;margin-top:18px}
+.countdown{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:22px 0}
+.timeunit{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:75px}
+.timeunit strong{display:block;font:700 25px system-ui;color:var(--deep)}
+.timeunit span{font:10px system-ui;color:var(--muted);text-transform:uppercase}
+
+.envelope{font-size:85px;cursor:pointer;display:inline-block;transition:.3s}
+.envelope:hover{transform:translateY(-7px) rotate(-4deg)}
+.letter{display:none;max-width:520px;margin:18px auto;background:#fff8f4;border:1px solid #edd8cd;border-radius:18px;padding:25px;white-space:pre-wrap;line-height:1.8;color:#76535d}
+.letter.show{display:block}
+.surprise-count{font:400 clamp(65px,12vw,110px) Georgia;color:var(--deep);margin:12px}
+.heartstage{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.finaltitle{opacity:0;transform:translateY(15px);transition:1s;font-size:clamp(35px,6vw,60px);color:var(--deep)}
+.finaltitle.show{opacity:1;transform:none}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#49343c;color:white;padding:11px 17px;border-radius:99px;font:12px system-ui;transition:.25s;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:700px){.grid,.formgrid{grid-template-columns:1fr}
+.catgrid{grid-template-columns:1fr 1fr}
+.top{align-items:flex-start}
+}
+
+
+/* ===== Navegación: solo se ve UNA pantalla ===== */
+.screen{min-height:100dvh}
+.screen:not(.active){display:none!important}
+.screen.active{animation:entrar .35s ease}
+@keyframes entrar{from{opacity:0;transform:translateY(12px)}}
+
+/* ===== Pantalla "Elige día y hora" ===== */
+.agenda{max-width:620px}
+.agenda h1{font-size:clamp(32px,6vw,48px)}
+.agenda .success{text-align:center}
+.agenda .success h2{margin:6px 0}
+.agenda .formgrid{gap:4px 16px;margin-top:14px}
+.agenda input{min-height:50px}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+
+/* ===== Contador de novios ===== */
+.since{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.since .timeunit{min-width:0}
+
+/* ===== Corazón de idiomas ===== */
+.heartstage{min-height:100dvh;padding:0}
+#final.screen{padding:16px 8px 24px}
+#final h1{margin:6px 0;font-size:clamp(28px,6vw,48px);text-align:center}
+#final p{margin:0;text-align:center}
+.wordheart{position:relative;margin:10px auto;width:min(96vw,900px);height:min(68dvh,800px,125vw);min-height:360px}
+.heartword{position:absolute;white-space:nowrap;line-height:1.2;font-family:system-ui,sans-serif;font-weight:700;color:var(--deep);cursor:pointer;opacity:0;animation:appear .5s forwards}
+.heartword:nth-child(3n){color:#c4677f}
+.heartword:nth-child(4n){color:#9d6d4f}
+@keyframes appear{to{opacity:1}}
+.menu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.narrow{max-width:600px;margin:auto}
+.timeline{border-left:2px solid var(--rose);margin:30px 0 0 8px;padding-left:22px}
+.moment{position:relative;margin-bottom:18px}
+.moment::before{content:"♥";position:absolute;left:-30px;top:18px;color:var(--pink);background:var(--bg);line-height:1.2}
+.moment h2{font-size:24px;margin:5px 0}
+.moment p{margin:0}
+.storyend{font-size:24px;font-style:italic;color:var(--deep);text-align:center;margin:30px 0}
+.reasoncard{min-height:220px;display:flex;flex-direction:column;justify-content:center;margin-top:20px}
+.reasoncard p{font-size:25px;color:var(--ink);line-height:1.5}
+.picked{min-height:22px;font:700 15px system-ui;color:var(--deep);text-align:center}
+</style></head>
+<body>
+<section id="lock" class="screen active center">
+ <div class="lockbox">
+  <div class="lockheart">♡</div><div class="eyebrow">Un pequeño secreto para nosotros</div>
+  <h1>Primero,<br><i>una llave.</i></h1>
+  <p>Para desbloquear nuestro pequeño mundo, introduce la contraseña.</p>
+  <form id="unlockForm"><input id="passwordInput" type="password" placeholder="Escribe la contraseña..." autocomplete="off" required><button class="btn" style="width:100%;margin-top:12px">Desbloquear ♡</button></form>
+  <div class="error" id="loginError"></div>
+  <details class="hint"><summary>♡ Pista</summary><p id="hintText">Fecha donde empezó todo</p></details>
+  <div class="tiny" style="margin-top:18px">Hecho con cariño, solo para ti.</div>
+ </div>
+</section>
+<section id="welcome" class="screen">
+ <div class="top"><div class="brand">UN MUNDO PARA DOS ♡</div><div class="step">01 · Bienvenida</div></div>
+ <div class="hero"><div class="hero-inner"><div class="hero-heart">♥</div><div class="eyebrow">Tengo algo preparado</div><h1 id="welcomeTitle">Hola, preciosa.</h1><p id="welcomeText">Hoy no tienes que organizar nada. Solo elige conmigo nuestra próxima aventura.</p><button class="btn" onclick="go('wheelScreen')">Descubrir nuestro plan ✦</button><div class="menu"><button class="btn secondary" onclick="go('story')">Nuestra historia</button><button class="btn secondary" onclick="go('reasons')">Por qué te amo</button></div><div style="margin-top:16px"><span class="tiny">P.D. Hay un sobre esperando por ti más abajo...</span></div></div></div>
+ <div class="wrap grid">
+  <div class="panel center"><div><div class="eyebrow">Un mensajito</div><h2>Una carta para ti</h2><div class="envelope" onclick="toggleLetter()">💌</div><p>Toca el sobre para abrirlo.</p><div class="letter" id="letterText">Mi persona favorita:\n\nGracias por hacer especiales hasta los días más normales. Quiero seguir coleccionando momentos contigo.\n\nCon cariño, siempre. ♡</div></div></div>
+  <div class="panel center"><div><div class="eyebrow">Nuestro tiempo</div><h2>Un contador de nosotros</h2><p id="togetherDate"></p><div class="since" id="togetherCount"></div><p class="tiny">Cada día suma una historia más.</p></div></div>
+ </div>
+</section>
+<section id="story" class="screen">
+ <div class="top"><div class="brand">UN MUNDO PARA DOS ♡</div><div class="step">Nuestra historia</div></div>
+ <div class="narrow">
+  <div style="text-align:center"><div class="eyebrow">Flaquita, ¿te acuerdas?</div><h1>Nuestra <i>historia.</i></h1></div>
+  <div class="timeline" id="timeline"></div>
+  <p class="storyend" id="storyEnd"></p>
+  <div style="text-align:center"><button class="btn" onclick="go('welcome')">Volver ♡</button></div>
+ </div>
+</section>
+<section id="reasons" class="screen">
+ <div class="top"><div class="brand">UN MUNDO PARA DOS ♡</div><div class="step">Razones</div></div>
+ <div class="narrow" style="text-align:center">
+  <div class="eyebrow">Toca y descubre</div><h1>Por qué <i>te amo.</i></h1>
+  <div class="panel reasoncard"><p id="reasonText">Hay varias razones esperándote.</p><div class="tiny" id="reasonCount"></div></div>
+  <div class="menu"><button class="btn" id="reasonBtn">Ver una razón ♡</button><button class="btn ghost" onclick="go('welcome')">Volver</button></div>
+ </div>
+</section>
+<section id="wheelScreen" class="screen">
+ <div class="top"><div class="brand">UN MUNDO PARA DOS ♡</div><div class="step">02 · El plan</div></div>
+ <div class="wrap"><div class="center" style="margin:30px 0"><div><div class="eyebrow">Que la suerte elija</div><h1>¿Qué haremos<br><i>esta vez?</i></h1><p>Elige una categoría y gira la ruleta.</p></div></div>
+ <div class="grid">
+  <div class="panel"><div class="eyebrow">Primero, una categoría</div><h2>¿Qué se antoja?</h2><div class="catgrid" id="categories"></div></div>
+  <div class="panel center"><div style="width:100%"><div class="wheelarea"><div class="wheelbox"><div class="pointer"></div><canvas id="wheel" width="600" height="600"></canvas></div></div><button class="btn" id="spinBtn">Girar la ruleta ♡</button><div class="result" id="wheelResult">Tu próxima cita está por descubrirse...</div><button class="btn secondary" id="acceptPlan" disabled>¡Este será nuestro plan!</button></div></div>
+ </div>
+ <div class="center" style="margin-top:22px"><button class="btn ghost" onclick="go('welcome')">Volver</button></div></div>
+</section>
+<section id="agenda" class="screen">
+ <div class="top"><div class="brand">UN MUNDO PARA DOS ♡</div><div class="step">03 · La cita</div></div>
+ <div class="wrap panel agenda">
+  <div style="text-align:center"><div class="eyebrow">Ahora tú eliges</div><h1>Elige qué día <i>y a qué hora.</i></h1></div>
+  <div class="success"><div class="tiny">NUESTRO PLAN</div><h2 id="chosenPlan">Por decidir</h2></div>
+  <div class="formgrid">
+   <div><label for="datePick">¿Qué día?</label><input type="date" id="datePick"></div>
+   <div><label for="timePick">¿A qué hora?</label><input type="time" id="timePick"></div>
+   <div class="wide"><label for="placePick">¿En dónde nos vemos?</label><input id="placePick" placeholder="Elige nuestro lugar especial..."></div>
+  </div>
+  <div class="actions"><button class="btn" id="confirmDate">Confirmar nuestra cita ♡</button><button class="btn ghost" onclick="go('wheelScreen')">Cambiar de plan</button></div>
+  <div id="appointment" class="success center" style="display:none;flex-direction:column">
+   <div class="eyebrow">Queda oficialmente agendado</div><h2 id="confirmText"></h2><p id="placeConfirm"></p>
+   <div class="countdown" id="countdown"></div>
+   <p class="tiny">¡Ya falta menos para vernos!</p>
+   <div class="actions"><button class="btn secondary" id="sharePlan">Compartir los detalles ♡</button><button class="btn" onclick="go('challenge')">Continuar ✦</button></div>
+  </div>
+ </div>
+</section>
+<section id="challenge" class="screen center">
+ <div class="panel" style="max-width:600px;width:100%;margin:auto">
+  <div style="font-size:55px;color:var(--pink)">✧</div><div class="eyebrow">Espera...</div><h1>¡Aún falta<br><i>una sorpresa!</i></h1><p>¿Estás lista?</p><div class="surprise-count" id="surpriseCount">5</div><p class="tiny">Prepara tu corazoncito ♡</p>
+  <button class="btn secondary" onclick="go('agenda')">Volver a nuestra cita</button>
+ </div>
+</section>
+<section id="final" class="screen">
+ <div class="heartstage">
+  <div class="eyebrow">Una última cosita · toca una frase</div>
+  <div class="wordheart" id="wordHeart"></div>
+  <div class="picked" id="picked"></div>
+  <h1 class="finaltitle" id="finalTitle"></h1>
+  <p id="finalSub" style="opacity:0;transition:1s"></p>
+  <button class="btn" style="margin-top:15px" onclick="go('welcome')">Volver al inicio ♡</button>
+ </div>
+</section>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== Estado y utilidades ===== */
+const $ = id => document.getElementById(id);
+const COUNT_FROM = 5;
+let selectedCategory = Object.keys(CONFIG.categories)[0], chosen = "", rotation = 0, spinning = false;
+let targetDate = null, countdownTimer = null, surpriseTimer = null, unlocked = false;
+
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function units(list){return list.map(([label,value])=>`<div class="timeunit"><strong>${String(value).padStart(2,"0")}</strong><span>${label}</span></div>`).join("")}
+
+/* ===== Navegación (el botón "atrás" del celular también funciona) ===== */
+function show(id){
+  clearInterval(surpriseTimer);
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
+  window.scrollTo({top:0,behavior:"instant"});
+  if(id==="challenge") startSurprise();
+  if(id==="final") startHeart();
+}
+function go(id){ show(id); try{history.pushState({id},"")}catch(e){} }
+window.addEventListener("popstate",e=>show(unlocked && e.state ? e.state.id : "lock"));
+
+/* ===== 1. Contraseña ===== */
+$("unlockForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if($("passwordInput").value.trim()===CONFIG.password){
+    unlocked=true; $("loginError").textContent=""; $("passwordInput").blur(); go("welcome");
+  }else{
+    $("loginError").textContent="Esa no es la llave correcta. Inténtalo de nuevo ♡"; $("passwordInput").value="";
+  }
+});
+
+/* ===== 2. Bienvenida: carta y tiempo de novios ===== */
+function toggleLetter(){$("letterText").classList.toggle("show")}
+const since = new Date(CONFIG.since);
+function addYears(date,n){const d=new Date(date);d.setFullYear(d.getFullYear()+n);return d}
+function updateTogether(now=new Date()){
+  let years=now.getFullYear()-since.getFullYear();
+  if(addYears(since,years)>now) years--;
+  let rest=Math.max(0,now-addYears(since,years));
+  const take=ms=>{const v=Math.floor(rest/ms);rest%=ms;return v};
+  const weeks=take(604800000), days=take(86400000), hours=take(3600000), mins=take(60000), secs=take(1000);
+  $("togetherCount").innerHTML=units([["Años",Math.max(0,years)],["Semanas",weeks],["Días",days],["Horas",hours],["Minutos",mins],["Segundos",secs]]);
+}
+
+/* ===== Nuestra historia ===== */
+function renderStory(){
+  $("timeline").innerHTML=CONFIG.story.map(m=>`<article class="panel moment"><div class="eyebrow">${escapeHtml(m.date)}</div><h2>${escapeHtml(m.title)}</h2><p>${escapeHtml(m.text)}</p></article>`).join("");
+  $("storyEnd").textContent=CONFIG.storyEnd;
+}
+
+/* ===== Razones: en desorden y sin repetir hasta verlas todas ===== */
+let pending=[];
+$("reasonBtn").onclick=()=>{
+  if(!pending.length) pending=CONFIG.reasons.map(r=>[Math.random(),r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  $("reasonText").textContent=pending.pop();
+  const seen=CONFIG.reasons.length-pending.length;
+  $("reasonCount").textContent=seen+" de "+CONFIG.reasons.length;
+  $("reasonBtn").textContent=pending.length?"Otra razón ♡":"Volver a empezar ♡";
+};
+
+/* ===== 3. Ruleta ===== */
+function renderCategories(){const root=$("categories");root.innerHTML="";Object.entries(CONFIG.categories).forEach(([name,items])=>{const b=document.createElement("button");b.className="cat"+(name===selectedCategory?" active":"");b.innerHTML=`<b>${escapeHtml(name)}</b><small>${items.length} ideas</small>`;b.onclick=()=>{if(spinning)return;selectedCategory=name;chosen="";$("acceptPlan").disabled=true;$("wheelResult").textContent="Tu próxima cita está por descubrirse...";renderCategories();rotation=0;drawWheel()};root.append(b)});drawWheel()}
+function currentOptions(){return CONFIG.categories[selectedCategory]||[]}
+function drawWheel(){const c=$("wheel"),ctx=c.getContext("2d"),opts=currentOptions(),n=opts.length,cx=300,cy=300,r=282;ctx.clearRect(0,0,600,600);if(!n)return;const colors=["#f1b8c7","#f7d8c8","#e7a0b4","#f3c9d1","#e9b8a2","#f8e5e8","#d98da4","#f4c6b5"];const slice=2*Math.PI/n;for(let i=0;i<n;i++){let a=rotation+i*slice-Math.PI/2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,a+slice);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=5;ctx.stroke();ctx.save();ctx.translate(cx,cy);ctx.rotate(a+slice/2);ctx.textAlign="right";ctx.fillStyle="#543a43";ctx.font="bold 19px system-ui";let t=opts[i];if(t.length>19)t=t.slice(0,17)+"…";ctx.fillText(t,r-22,7);ctx.restore()}ctx.beginPath();ctx.arc(cx,cy,44,0,2*Math.PI);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#efcbd4";ctx.lineWidth=5;ctx.stroke();ctx.fillStyle="#c96382";ctx.font="bold 27px Georgia";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("♡",cx,cy)}
+$("spinBtn").onclick=()=>{const opts=currentOptions();if(spinning||!opts.length)return;spinning=true;$("spinBtn").disabled=true;$("acceptPlan").disabled=true;$("wheelResult").textContent="La suerte está decidiendo...";let start=rotation,extra=2*Math.PI*(5+Math.random()*3)+Math.random()*2*Math.PI,t0=performance.now(),duration=4200;function frame(now){let p=Math.min(1,(now-t0)/duration);rotation=start+extra*(1-Math.pow(1-p,4));drawWheel();if(p<1)requestAnimationFrame(frame);else{spinning=false;$("spinBtn").disabled=false;let opts=currentOptions(),slice=2*Math.PI/opts.length,a=((2*Math.PI-(rotation%(2*Math.PI)))%(2*Math.PI));chosen=opts[Math.floor(a/slice)%opts.length];$("wheelResult").textContent="¡La cita será: "+chosen+"! ♡";$("acceptPlan").disabled=false}}requestAnimationFrame(frame)};
+$("acceptPlan").onclick=()=>{if(!chosen)return;$("chosenPlan").textContent=chosen;$("appointment").style.display="none";go("agenda")};
+
+/* ===== 4. Agendar la cita ===== */
+const hoy=new Date();
+$("datePick").min=new Date(hoy-hoy.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("confirmDate").onclick=()=>{const d=$("datePick").value,t=$("timePick").value,place=$("placePick").value.trim();if(!chosen){toast("Primero gira la ruleta ♡");return}if(!d||!t||!place){toast("Completa el día, la hora y el lugar ♡");return}const picked=new Date(d+"T"+t+":00");if(picked.getTime()<=Date.now()){toast("Elige una fecha y hora futuras.");return}targetDate=picked;$("confirmText").textContent="Perfecto, tenemos una cita el "+targetDate.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" a las "+targetDate.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"}).replace(/\.$/,"")+"."; $("placeConfirm").textContent="Nos vemos en: "+place;$("appointment").style.display="block";startCountdown();$("appointment").scrollIntoView({behavior:"smooth",block:"center"})};
+function startCountdown(){clearInterval(countdownTimer);const update=()=>{let diff=Math.max(0,targetDate-Date.now()),days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);$("countdown").innerHTML=[["Días",days],["Horas",hours],["Minutos",mins],["Segundos",secs]].map(([l,v])=>`<div class="timeunit"><strong>${String(v).padStart(2,"0")}</strong><span>${l}</span></div>`).join("")};update();countdownTimer=setInterval(update,1000)}
+$("sharePlan").onclick=async()=>{const msg=`¡Tenemos una cita! ♡\nPlan: ${chosen}\nDía: ${targetDate.toLocaleDateString("es-MX")}\nHora: ${targetDate.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}\nLugar: ${$("placePick").value}`;if(navigator.share){try{await navigator.share({title:"Nuestra cita ♡",text:msg})}catch(e){}}else{try{await navigator.clipboard.writeText(msg);toast("Detalles copiados. ¡Envíatelos por WhatsApp!")}catch(e){window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")}}};
+
+/* ===== 5. Cuenta de la sorpresa ===== */
+function startSurprise(){
+  let n=COUNT_FROM; $("surpriseCount").textContent=n;
+  surpriseTimer=setInterval(()=>{ $("surpriseCount").textContent=--n; if(n<=0){ try{history.replaceState({id:"final"},"")}catch(e){} show("final"); } },1000);
+}
+
+/* ===== 6. Corazón: acomoda las frases sin encimarlas ===== */
+// Forma del corazón: true si el punto (x,y) está dentro
+const inHeart=(x,y)=>Math.pow(x*x+y*y-1,3)-x*x*y*y*y<=0;
+
+// Para un tamaño de letra, reparte las frases renglón por renglón
+function layout(size,W,H,widths){
+  const rowH=size*1.25, gap=size*.45, out=[];
+  let i=0;
+  for(let top=0; top+rowH<=H; top+=rowH){
+    // tramos del renglón que caen dentro del corazón (arriba hay dos: los dos lóbulos)
+    const spans=[]; let start=null;
+    for(let px=0; px<=W+2; px+=2){
+      const x=(px/W)*2.278-1.139;
+      const inside=px<=W && inHeart(x,1.236-((top+rowH/2)/H)*2.236);
+      if(inside && start===null) start=px;
+      if(!inside && start!==null){spans.push([start,px-2]);start=null}
+    }
+    for(const [a,b] of spans){
+      const row=[]; let used=0;
+      for(let tries=0; tries<widths.length; tries++){
+        const k=(i+tries)%widths.length, w=widths[k]*size/100;
+        if(used+w+(row.length?gap:0)>b-a) { if(i<widths.length) break; else continue; }
+        used+=w+(row.length?gap:0); row.push({k,w});
+        i+=tries+1; tries=-1;
+      }
+      // centra el renglón y reparte el espacio sobrante para llegar a los bordes
+      const extra=row.length>1?(b-a-used)/(row.length-1):0;
+      let x=row.length>1?a:a+(b-a-used)/2;
+      for(const item of row){out.push({k:item.k,left:x,top,width:item.w});x+=item.w+gap+extra}
+    }
+  }
+  return {items:out, all:i>=widths.length};
+}
+
+function startHeart(){
+  const root=$("wordHeart"); root.innerHTML=""; $("picked").textContent="";
+  const W=root.clientWidth, H=root.clientHeight;
+  const ctx=document.createElement("canvas").getContext("2d");
+  ctx.font="700 100px system-ui,sans-serif";
+  const widths=LOVE.map(([,phrase])=>ctx.measureText(phrase).width*1.04);
+  // busca la letra más grande con la que caben TODOS los idiomas
+  let lo=2, hi=30;
+  for(let n=0;n<18;n++){const mid=(lo+hi)/2; layout(mid,W,H,widths).all?lo=mid:hi=mid}
+  layout(lo,W,H,widths).items.forEach((item,n)=>{
+    const [lang,phrase]=LOVE[item.k], span=document.createElement("span");
+    span.className="heartword"; span.textContent=phrase; span.dir="auto";
+    Object.assign(span.style,{left:item.left+"px",top:item.top+"px",fontSize:lo+"px",animationDelay:Math.min(n*.012,2.5)+"s"});
+    span.onclick=()=>$("picked").textContent=lang+": "+phrase;
+    root.append(span);
+  });
+  $("finalTitle").classList.add("show"); $("finalSub").style.opacity=1;
+}
+let resizeTimer, lastWidth=innerWidth;
+window.addEventListener("resize",()=>{ if(innerWidth===lastWidth) return; lastWidth=innerWidth; clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if($("final").classList.contains("active"))startHeart()},200) });
+
+/* ===== Arranque ===== */
+(function init(){
+  $("hintText").textContent=CONFIG.hint;
+  $("welcomeTitle").textContent=CONFIG.welcomeTitle;
+  $("welcomeText").textContent=CONFIG.welcomeText;
+  $("letterText").textContent=CONFIG.letter;
+  $("finalTitle").textContent=CONFIG.finalTitle;
+  $("finalSub").textContent=CONFIG.finalSub;
+  $("togetherDate").textContent="Desde el "+since.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"});
+  renderStory(); renderCategories(); updateTogether(); setInterval(updateTogether,1000);
+  try{history.replaceState({id:"lock"},"")}catch(e){}
+})();
+</script>
+</body></html>
